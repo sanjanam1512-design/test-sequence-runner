@@ -17,7 +17,12 @@ class TemperatureSensor(Instrument):
     def read(self) -> float:
         return round(random.uniform(15, 70), 2)
 
+class CurrentSensor(Instrument):
+    def read(self) -> float:
+        return round(random.uniform(0.5, 2.5), 2)
+
 
 if __name__ == "__main__":
     print("Voltage:", VoltageSensor().read())
     print("Temperature:", TemperatureSensor().read())
+    print("Current:", CurrentSensor().read())
