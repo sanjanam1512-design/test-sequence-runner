@@ -1,5 +1,5 @@
 from factory import InstrumentFactory
-
+from loader import load_steps
 
 def run_step(step):
     try:
@@ -23,9 +23,6 @@ def run_all(steps):
     print("Overall:", overall)
 
 if __name__ == "__main__":
-    steps = [
-        {"name": "Output voltage", "instrument": "voltage", "min": 4.8, "max": 5.2},
-        {"name": "Air pressure", "instrument": "pressure", "min": 1, "max": 2},
-        {"name": "Load current", "instrument": "current", "min": 1.0, "max": 2.0},
-    ]
-    run_all(steps)
+    steps = load_steps("steps.json")
+    if steps is not None:
+        run_all(steps)
