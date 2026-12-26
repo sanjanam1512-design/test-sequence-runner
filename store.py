@@ -25,7 +25,19 @@ def get_run(run_id):
             "SELECT name, reading, status FROM results WHERE run_id = ?",
             (run_id,)).fetchall()
 
+def list_runs():
+    with sqlite3.connect(DB) as conn:
+        rows = conn.execute(
+            "SELECT DISTINCT run_id FROM results ORDER BY run_id DESC"
+        ).fetchall()
+    return [row[0] for row in rows]
 
 if __name__ == "__main__":
-    for row in get_run("2026-12-26T15:36:44.611045"):
-        print(row)
+    runs = list_runs()
+    for number, run_id in enumerate(runs, start=1):
+        print(number, run_id)
+
+    if runs:
+        print("Latest run:")
+        for row in get_run(runs[0]):
+            print(row)
