@@ -16,6 +16,9 @@ class TestOverallResult(unittest.TestCase):
     def test_no_rows(self):
         self.assertEqual(overall_result([]), "FAIL")
 
+    def test_one_error(self):
+        self.assertEqual(overall_result([row("ERROR"), row("PASS")]), "FAIL")
+
 
 if __name__ == "__main__":
     unittest.main()
