@@ -11,11 +11,12 @@ and records whether each step passes.
 - Logging and unit tests
 
 ## How to run
-Needs Python 3. No extra packages.
-
+Needs Python 3. 
     python runner.py
     python report.py
     python -m unittest -v
+    python -m pip install -r requirements.txt
+    python app.py
 
 ## Design
 - `instruments.py`: abstract `Instrument` class and sensors
