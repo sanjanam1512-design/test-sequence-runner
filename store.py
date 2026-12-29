@@ -22,7 +22,8 @@ def save_result(run_id, step, reading, status):
 def get_run(run_id):
     with sqlite3.connect(DB) as conn:
         return conn.execute(
-            "SELECT name, reading, status FROM results WHERE run_id = ?",
+            "SELECT name, reading, min_value, max_value, status "
+            "FROM results WHERE run_id = ?",
             (run_id,)).fetchall()
 
 def list_runs():
