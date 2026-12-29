@@ -2,6 +2,9 @@ from factory import InstrumentFactory
 from loader import load_steps
 from datetime import datetime
 from store import init_db, save_result
+import logging
+
+logger = logging.getLogger(__name__)
 
 def run_step(step):
     try:
