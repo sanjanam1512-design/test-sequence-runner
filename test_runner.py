@@ -31,5 +31,9 @@ class TestRunStep(unittest.TestCase):
     def test_above_maximum_fails(self):
         self.check(5.21, "FAIL")
 
+    def test_missing_max_is_error(self):
+        step = {"name": "V", "instrument": "voltage", "min": 4.8}
+        self.assertEqual(run_step(step), ("ERROR", None))
+
 if __name__ == "__main__":
     unittest.main()

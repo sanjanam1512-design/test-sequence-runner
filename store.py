@@ -16,8 +16,9 @@ def save_result(run_id, step, reading, status):
         conn.execute(
             "INSERT INTO results (run_id, name, instrument, reading, "
             "min_value, max_value, status) VALUES (?, ?, ?, ?, ?, ?, ?)",
-            (run_id, step["name"], step["instrument"], reading,
-             step["min"], step["max"], status))
+            (run_id, step.get("name", "Unnamed step"),
+             step.get("instrument"), reading,
+             step.get("min"), step.get("max"), status))
 
 def get_run(run_id):
     with sqlite3.connect(DB) as conn:

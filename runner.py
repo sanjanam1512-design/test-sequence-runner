@@ -21,7 +21,7 @@ def run_all(steps):
     run_id = datetime.now().isoformat()
     for step in steps:
         status, reading = run_step(step)
-        print(step["name"], reading, status)
+        print(step.get("name", "Unnamed step"), reading, status)
         save_result(run_id, step, reading, status)
         if status != "PASS":
             overall = "FAIL"
